@@ -1,0 +1,34 @@
+<<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>daftar musik</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container"> 
+       <h1>Daftar musik</h1>
+       <a href="tambah.html" class="button"> Tambah musik</a>
+       <table>
+         <thead>
+           <tr>
+             <th>Judul</th>
+             <th>Penyanyi</th>
+             <th>Pembuat</th>
+             <th>link</th>
+             <th>Aksi</th>
+           </tr>
+         </thead>
+         <tbody id="tabelData"></tbody>
+       </table>
+  </div>
+  <script type="module">
+    import {tampilkanDaftarMusik} from './main.js'
+    
+    tampilkanDaftarMusik()
+  </script>
+
+</body>
+</html>

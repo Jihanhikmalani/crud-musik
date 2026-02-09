@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>tambah</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="container">
+    <h1>Form tambah musik</h1>
+    <form id="formTambah">
+      <label> Judul</label>
+      <input type="text" id="judul" />
+      
+      <label> Penyanyi</label>
+      <input type="text" id="penyanyi" />
+      
+      <label>Pembuat</label>
+      <input type="text" id="pembuat" />
+      
+      
+      <label>link</label>
+      <input type="text" id="link"  />
+      
+      <button id="tombol" type="submit">simpan</button>
+      <a href="daftar.html">Daftar musik</a>
+    </form>
+  </div>
+  
+  <script type="module">
+    import { tambahDataMusik } from './main.js'
+    
+    //mengirimkan data siswa ke form
+    const formTambah = document.getElementById('formTambah')
+    
+    //event ketika form disumbit
+    formTambah.addEventListener('submit', function(e) {
+      //pencegah reload halaman
+      e.preventDefault()
+      
+      tambahDataMusik()
+    })
+  </script>
+</body>
+
+</html>

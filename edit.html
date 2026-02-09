@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ubah Data musik</title>
+  
+  
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="container">
+    <h1>Form ubah musik</h1>
+    <form id="formUbah">
+      <label> Judul</label>
+      <input type="text" id="judul" />
+      
+      <label> Penyanyi</label>
+      <input type="text" id="penyanyi" />
+      
+      <label>Pembuat</label>
+    <input type="text" id="pembuat" />
+    
+    <label>Link</label>
+    <input type="text" id="link" />
+      <button id="tombol" type="submit">simpan</button>
+      <a href="daftar.html">Daftar musik</a>
+    </form>
+  </div>
+  
+  <script type="module">
+    import { ambilDataMusik, ubahDataMusik } from './main.js'
+    
+    //mengambil id dari url
+    const urlParams = new URLSearchParams(window.location.search)
+    const idMusik = urlParams.get('id')
+    console.log(idMusik)
+    //mengisi form dengan data siswa yang diambil dari firebase 
+    
+    const musik = await ambilDataMusik(idMusik)
+    console.log(musik)
+    
+    document.getElementById('judul').value = musik.judul  
+    document.getElementById('penyanyi').value = musik.penyanyi
+    document.getElementById('pembuat').value = musik.pembuat
+    document.getElementById('link').value = musik.link
+    
+    const formUbah = document.getElementById('formUbah')
+    
+    formUbah.addEventListener('submit', function(e) {
+      e.preventDefault()
+      
+      const judul = document.getElementById('judul').value
+      const penyanyi = document.getElementById('penyanyi').value
+      const pembuat = document.getElementById('pembuat').value
+      const link = document.getElementById('link').value
+      ubahDataMusik(idMusik,judul,penyanyi,pembuat,link)
+      
+    })
+  </script>
+  
+</body>
+
+</html>
